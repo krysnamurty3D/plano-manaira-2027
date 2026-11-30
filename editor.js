@@ -11,6 +11,13 @@ const auth = A.getAuth(fb), db = F.getFirestore(fb), storage = S.getStorage(fb);
 const app = document.getElementById('app');
 const toastEl = document.getElementById('toast'); let tt;
 const toast = (m, ms = 3200) => { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(tt); if (ms) tt = setTimeout(() => toastEl.classList.remove('show'), ms); };
+// aviso com botão "Desfazer" (não depende das janelas de confirmação do navegador, que alguns celulares bloqueiam)
+const toastUndo = (m, undo) => {
+  toastEl.textContent = m + ' ';
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tb'; b.textContent = 'Desfazer';
+  b.addEventListener('click', () => { toastEl.classList.remove('show'); undo(); });
+  toastEl.appendChild(b); toastEl.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('show'), 8000);
+};
 const clone = o => JSON.parse(JSON.stringify(o));
 
 // ---------- campos por tipo de página
@@ -62,7 +69,7 @@ const NEW = {
   cover: { image: '', video: '', title: 'Capa' },
 };
 
-let plan = null, sel = 0, dirty = false, fromDefault = false, user = null;
+let plan = null, sel = 0, dirty = false, fromDefault = false, user = null, askDel = -1;
 const setDirty = v => { dirty = v; document.querySelector('.ed-top')?.classList.toggle('dirty', v); const b = document.getElementById('save'); if (b) b.textContent = v ? 'Salvar alterações' : 'Salvo'; };
 addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 const pageName = p => (p.kind === 'cover' ? 'Capa' : (p.kind === 'plan' ? 'Plano ' : '') + String(p.title || p.badge || 'Sem título').replace(/\*/g, ''));
@@ -110,10 +117,12 @@ function drawLeftInner() {
     (fromDefault ? '<div class="warn">Este é o conteúdo inicial do plano. Clique em <b>Salvar</b> para publicá-lo no site.</div>' : '') +
     '<section class="box"><h2>Páginas</h2><ul class="pages">' + plan.pages.map((q, i) =>
       '<li class="' + (i === sel ? 'sel ' : '') + (q.visible === false ? 'hid' : '') + '"><button class="nm" data-a="sel" data-i="' + i + '"><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(pageName(q)) + ' <small>· ' + esc(KIND_LABELS[q.kind] || q.kind) + '</small></button>' +
-      '<button class="ico" data-a="up" data-i="' + i + '" aria-label="Subir">↑</button><button class="ico" data-a="down" data-i="' + i + '" aria-label="Descer">↓</button></li>').join('') + '</ul>' +
+      '<button class="ico" data-a="up" data-i="' + i + '" aria-label="Subir">↑</button><button class="ico" data-a="down" data-i="' + i + '" aria-label="Descer">↓</button>' +
+      '<button class="ico del" data-a="askdel" data-i="' + i + '" aria-label="Excluir a página ' + esc(pageName(q)) + '" title="Excluir página"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>' +
+      (askDel === i ? '<li class="ask" role="alert"><span>Excluir a página <b>' + esc(pageName(q)) + '</b>?</span><button class="b s r" data-a="del" data-i="' + i + '">Excluir</button><button class="b s" data-a="nodel">Cancelar</button></li>' : '')).join('') + '</ul>' +
     '<div class="row" style="margin-top:12px"><select id="newKind" aria-label="Tipo da nova página">' + Object.entries(KIND_LABELS).map(([k, v]) => '<option value="' + k + '">' + esc(v) + '</option>').join('') + '</select><button class="b s" data-a="add">+ Nova página</button></div></section>' +
     '<section class="box"><h2>' + esc(pageName(p)) + '</h2><div class="row" style="margin-bottom:16px">' +
-      '<button class="b s" data-a="vis">' + (p.visible === false ? 'Mostrar no site' : 'Ocultar do site') + '</button><button class="b s" data-a="dup">Duplicar</button><button class="b s r" data-a="del">Excluir página</button></div>' +
+      '<button class="b s" data-a="vis">' + (p.visible === false ? 'Mostrar no site' : 'Ocultar do site') + '</button><button class="b s" data-a="dup">Duplicar</button><button class="b s r" data-a="askdel" data-i="' + sel + '">Excluir página</button></div>' +
       '<div id="form">' + (SCHEMA[p.kind] || []).map(f => field(f, p, '')).join('') + '</div></section>' +
     '<section class="box"><h2>Identidade</h2><div data-root="plan">' + field(IMG('logo', 'Logo (PNG com fundo transparente)'), plan.brand || (plan.brand = {}), 'brand.') +
       field(SEL('waFloat', 'Botão flutuante do WhatsApp (canto da tela)', { '': 'Mostrar', hide: 'Esconder' }), plan.brand, 'brand.') + '</div></section>' +
@@ -191,13 +200,25 @@ app.addEventListener('change', e => {
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a, i = +b.dataset.i, P = plan.pages;
+  if (!['askdel', 'del', 'nodel'].includes(a)) askDel = -1;
   const y = scrollY; let redraw = true;
   if (a === 'sel') sel = i;
   else if (a === 'up' && i > 0) { [P[i - 1], P[i]] = [P[i], P[i - 1]]; sel = i - 1; setDirty(true); }
   else if (a === 'down' && i < P.length - 1) { [P[i + 1], P[i]] = [P[i], P[i + 1]]; sel = i + 1; setDirty(true); }
   else if (a === 'add') { const k = document.getElementById('newKind').value; P.splice(sel + 1, 0, { id: k + '-' + Date.now().toString(36), kind: k, visible: true, ...clone(NEW[k]) }); sel++; setDirty(true); }
   else if (a === 'dup') { const c = clone(P[sel]); c.id = c.kind + '-' + Date.now().toString(36); P.splice(sel + 1, 0, c); sel++; setDirty(true); }
-  else if (a === 'del') { if (P.length < 2 || !confirm('Excluir a página "' + pageName(P[sel]) + '"? Você ainda pode desfazer saindo sem salvar.')) return; P.splice(sel, 1); sel = Math.max(0, sel - 1); setDirty(true); }
+  else if (a === 'askdel') { askDel = i; if (b.closest('#form') || b.closest('.box h2 + .row')) { drawLeft(); document.querySelector('.pages li.ask')?.scrollIntoView({ block: 'center' }); return; } }
+  else if (a === 'nodel') askDel = -1;
+  else if (a === 'del') {
+    askDel = -1;
+    if (P.length < 2) { toast('O plano precisa ter pelo menos uma página.'); }
+    else {
+      const [gone] = P.splice(i, 1), wasSel = sel;
+      if (sel > i || sel >= P.length) sel = Math.max(0, sel - 1);
+      setDirty(true);
+      toastUndo('Página "' + pageName(gone) + '" excluída. Clique em "Salvar alterações" para confirmar.', () => { P.splice(i, 0, gone); sel = wasSel; setDirty(true); const y = scrollY; drawLeft(); drawPreview(); scrollTo(0, y); });
+    }
+  }
   else if (a === 'vis') { P[sel].visible = P[sel].visible === false; setDirty(true); }
   else if (a === 'clearMedia') { setAt(b.closest('[data-root]') ? plan : P[sel], b.dataset.p, ''); setDirty(true); }
   else if (a === 'resetColors') { plan.theme = clone(DEFAULT_PLAN.theme); setDirty(true); }
@@ -206,7 +227,7 @@ app.addEventListener('click', e => {
     if (a === 'iadd') { const f = (SCHEMA[P[sel].kind] || []).find(x => x.k === b.dataset.k); arr.push(clone(f ? f.add : {})); setAt(P[sel], b.dataset.p, arr); }
     else if (a === 'iup' && j > 0) [arr[j - 1], arr[j]] = [arr[j], arr[j - 1]];
     else if (a === 'idown' && j < arr.length - 1) [arr[j + 1], arr[j]] = [arr[j], arr[j + 1]];
-    else if (a === 'idel') { if (!confirm('Remover este item?')) return; arr.splice(j, 1); }
+    else if (a === 'idel') { const [gone] = arr.splice(j, 1), pg = P[sel], pth = b.dataset.p; toastUndo('Item removido.', () => { const ar = getAt(pg, pth) || []; ar.splice(j, 0, gone); setAt(pg, pth, ar); setDirty(true); if (P[sel] === pg) { const y = scrollY; drawLeft(); drawPreview(); scrollTo(0, y); } }); }
     setDirty(true);
   } else redraw = false;
   if (redraw) { drawLeft(); drawPreview(); if (a !== 'sel') scrollTo(0, y); else document.getElementById('form').closest('.box').scrollIntoView({ block: 'start' }); }
