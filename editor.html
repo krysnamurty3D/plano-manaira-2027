@@ -31,6 +31,11 @@ body{background:#EEF1F7}
 .pages li.ask .b.r{background:#B3141A;color:#fff}
 .pages li.ask span{flex:1 1 100%;font-size:15px;color:#7A0D12}
 .toast .tb{margin-left:10px;background:var(--yellow);color:var(--navy);border:0;border-radius:16px;padding:7px 14px;font:700 14px 'Barlow',sans-serif;cursor:pointer}
+.warn.bad{background:#FFE8E8;color:#7A0D12}
+.warn.ok{background:#E6F6EC;color:#0D5A2A}
+.vers{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:6px}
+.vers li{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;font-size:14px}
+.vers li span{flex:1}
 .pages li.hid .nm{opacity:.45;text-decoration:line-through}
 .pages .nm{flex:1;background:none;border:0;text-align:left;font:600 15px 'Barlow',sans-serif;color:var(--ink);cursor:pointer;min-height:40px;display:flex;gap:8px;align-items:center}
 .pages .nm span{font:800 15px 'Barlow Condensed',sans-serif;color:var(--red);width:22px}
@@ -76,6 +81,6 @@ textarea{min-height:120px;resize:vertical;line-height:1.45}
 <body>
 <div id="app"><p class="loading">Carregando editor…</p></div>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="editor.js?v=11"></script>
+<script type="module" src="editor.js?v=12"></script>
 </body>
 </html>
