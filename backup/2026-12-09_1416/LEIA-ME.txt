@@ -1,0 +1,8 @@
+CÓPIA DE SEGURANÇA — 09/12/2026 às 14:16 (horário de Brasília)
+
+Esta é a versão ANTIGA do plano que foi salva por engano em 09/12/2026 às 14:16,
+substituindo o conteúdo bom. Ela foi guardada aqui só para nada se perder.
+Para voltar ao conteúdo bom, use o backup "2026-11-27_1445" (o 4º backup).
+
+Tem só o arquivo plano.json (textos e links). As fotos que ela usa são as
+imagens originais do site (pasta assets) e arquivos que já estão nos outros backups.

@@ -1,0 +1,639 @@
+{
+  "theme": {
+    "orange": "#F39A3E",
+    "red": "#E31E24",
+    "navy": "#1E1A6B",
+    "yellow": "#FFED2E",
+    "sky": "#0A7EC2"
+  },
+  "updatedAt": "2026-12-09T17:16:47.077Z",
+  "version": 1,
+  "brand": {
+    "logo": "assets/logo.png"
+  },
+  "title": "Plano Anual 2027 — Supermercado Manaíra",
+  "pages": [
+    {
+      "id": "capa",
+      "image": "assets/capa.jpg",
+      "title": "57 anos de tradição. Um novo ano de oportunidades.",
+      "kind": "cover",
+      "visible": true,
+      "video": ""
+    },
+    {
+      "items": [
+        {
+          "title": "Tradição",
+          "text": "",
+          "icon": "clock"
+        },
+        {
+          "icon": "shield",
+          "text": "",
+          "title": "Confiança"
+        },
+        {
+          "title": "Evolução",
+          "text": "",
+          "icon": "sprout"
+        }
+      ],
+      "id": "quem-somos",
+      "badge": "Quem somos",
+      "title": "Nossa história é construída *todos os dias.*",
+      "kind": "story",
+      "quote": "57 anos de história, com o olhar voltado para o futuro.",
+      "imageCaption": "José Leodácio de Souza · Seu Dedé, fundador",
+      "video": "",
+      "visible": true,
+      "image": "",
+      "eyebrow": "57 anos de história",
+      "text": "Há 57 anos, o Supermercado Manaíra faz parte da história do varejo paraibano.\n\nFundado por José Leodácio de Souza, o Seu Dedé, nasceu de uma visão empreendedora que atravessou gerações e consolidou uma trajetória marcada pelo trabalho, pela confiança e pelo compromisso com a qualidade.\n\nAo longo dessas décadas, acompanhamos a transformação dos hábitos de consumo, ampliamos nossa estrutura e diversificamos nossos serviços, sem perder a essência que nos trouxe até aqui: oferecer variedade, qualidade e uma experiência de compra que faz parte do cotidiano de milhares de famílias.\n\nHoje, seguimos evoluindo, valorizando nossas origens e investindo continuamente no desenvolvimento do supermercado."
+    },
+    {
+      "title": "Mais presença. *Mais visibilidade.* *Mais oportunidades.*",
+      "visible": true,
+      "video": "",
+      "quote": "Queremos proporcionar aos nossos fornecedores uma presença consistente, planejada e alinhada às oportunidades comerciais do Manaíra ao longo do ano.",
+      "text": "Acreditamos que uma parceria comercial deve ir além da presença de produtos nas prateleiras.\n\nPor isso, desenvolvemos o Plano Anual 2027 com o propósito de ampliar as oportunidades de divulgação e valorização das marcas que fazem parte do nosso supermercado.\n\nNossa proposta reúne estratégias de comunicação, exposição de produtos e ações promocionais que acompanham o comportamento de compra dos nossos clientes, valorizando cada marca em diferentes momentos e canais.",
+      "items": [
+        {
+          "title": "Comunicação",
+          "icon": "acoes",
+          "text": "Estratégias que levam sua marca aos canais do Manaíra."
+        },
+        {
+          "icon": "ponto",
+          "text": "Produtos em destaque nos espaços certos da loja.",
+          "title": "Exposição"
+        },
+        {
+          "text": "Ativações que acompanham o comportamento de compra.",
+          "icon": "star",
+          "title": "Ações promocionais"
+        }
+      ],
+      "eyebrow": "Nosso propósito",
+      "badge": "Nosso propósito",
+      "imageCaption": "",
+      "image": "",
+      "id": "proposito",
+      "kind": "story"
+    },
+    {
+      "note": "",
+      "visible": true,
+      "eyebrow": "Nossa força em números",
+      "kind": "stats",
+      "items": [
+        {
+          "value": "+220 mil",
+          "label": "Fluxo de clientes",
+          "icon": "people",
+          "note": "período e critério de contagem a confirmar"
+        },
+        {
+          "icon": "money",
+          "value": "R$ 85 mi",
+          "label": "Faturamento e volume de vendas",
+          "note": ""
+        },
+        {
+          "icon": "insta",
+          "note": "",
+          "label": "Seguidores no Instagram",
+          "value": "48 mil"
+        },
+        {
+          "value": "320 mil",
+          "note": "",
+          "label": "Alcance mensal no Instagram",
+          "icon": "reach"
+        },
+        {
+          "value": "1,5 mi",
+          "label": "Visualizações de Reels e Stories",
+          "note": "",
+          "icon": "eye"
+        },
+        {
+          "value": "6,8%",
+          "label": "Engajamento nas redes sociais",
+          "note": "",
+          "icon": "heart"
+        },
+        {
+          "icon": "bag",
+          "note": "",
+          "value": "12 mil",
+          "label": "Pedidos e acessos ao delivery e ao site"
+        },
+        {
+          "icon": "target",
+          "note": "",
+          "value": "+35%",
+          "label": "Resultados de ações e campanhas comerciais"
+        }
+      ],
+      "badge": "Nossa força em números",
+      "text": "A relevância do Supermercado Manaíra também pode ser percebida pela movimentação de consumidores, desempenho comercial e alcance dos nossos canais de comunicação.",
+      "id": "numeros",
+      "title": "Números que representam *nossa presença.*",
+      "video": ""
+    },
+    {
+      "items": [
+        {
+          "icon": "reach",
+          "text": "Alcance mensal",
+          "title": "320 mil"
+        },
+        {
+          "title": "1,5 mi",
+          "text": "Visualizações",
+          "icon": "eye"
+        },
+        {
+          "title": "6,8%",
+          "text": "Engajamento",
+          "icon": "heart"
+        }
+      ],
+      "id": "presenca-digital",
+      "badge": "Presença digital",
+      "eyebrow": "Nossa presença digital",
+      "kind": "story",
+      "title": "Nossa presença vai *além da loja.*",
+      "visible": true,
+      "quote": "A força da nossa operação física, ampliada pela visibilidade dos nossos canais digitais.",
+      "video": "",
+      "image": "",
+      "imageCaption": "Feed · Reels · Stories",
+      "text": "A comunicação do Supermercado Manaíra acompanha nossos clientes dentro e fora do ambiente de compra.\n\nPor meio das redes sociais e dos nossos canais digitais, divulgamos ofertas, apresentamos novidades, valorizamos produtos e compartilhamos conteúdos que fazem parte da rotina dos consumidores.\n\nEssa presença amplia as possibilidades de divulgação dos nossos parceiros, permitindo que suas marcas estejam presentes tanto na comunicação diária do supermercado quanto nas campanhas e ações desenvolvidas ao longo do ano."
+    },
+    {
+      "visible": true,
+      "video": "",
+      "title": "Essencial",
+      "monthly": "R$ 3.000,00",
+      "kind": "plan",
+      "id": "plano-essencial",
+      "tier": "sky",
+      "annual": "R$ 36.000,00",
+      "badge": "Planos 2027",
+      "stars": 1,
+      "items": [
+        {
+          "icon": "encarte",
+          "text": "Inclusão de produtos em encarte digital durante 4 dias por mês.",
+          "title": "Encarte digital"
+        },
+        {
+          "icon": "acoes",
+          "title": "Ações internas e externas",
+          "text": "Possibilidade de participação em ativações, degustações e outras ações promocionais realizadas pelo supermercado, mediante planejamento e alinhamento prévio."
+        },
+        {
+          "title": "Rádio interna",
+          "icon": "radio",
+          "text": "Divulgação de marcas, produtos, slogans e mensagens promocionais na programação interna do supermercado."
+        },
+        {
+          "title": "Banner no site",
+          "icon": "site",
+          "text": "Exposição publicitária no site do Supermercado Manaíra durante 6 meses ao longo do ano."
+        },
+        {
+          "title": "Correlato sazonal",
+          "icon": "correlato",
+          "text": "Oportunidade de exposição de produtos em espaços promocionais, conforme o calendário comercial e a disponibilidade da loja."
+        }
+      ]
+    },
+    {
+      "tier": "red",
+      "kind": "plan",
+      "visible": true,
+      "stars": 2,
+      "id": "plano-premium",
+      "items": [
+        {
+          "title": "Encarte digital",
+          "icon": "encarte",
+          "text": "Inclusão de produtos em encarte digital durante 6 dias por mês."
+        },
+        {
+          "text": "Possibilidade de participação em ativações, degustações e outras ações promocionais realizadas pelo supermercado, mediante planejamento e alinhamento prévio.",
+          "title": "Ações internas e externas",
+          "icon": "acoes"
+        },
+        {
+          "title": "Rádio interna",
+          "icon": "radio",
+          "text": "Divulgação de marcas, produtos, slogans e mensagens promocionais na programação interna do supermercado."
+        },
+        {
+          "title": "Banner no site",
+          "text": "Exposição publicitária no site do Supermercado Manaíra durante 6 meses ao longo do ano.",
+          "icon": "site"
+        },
+        {
+          "title": "TV interna",
+          "icon": "tv",
+          "text": "Divulgação publicitária nas TVs internas do supermercado durante os 12 meses do plano anual."
+        },
+        {
+          "title": "Telão externo",
+          "icon": "telao",
+          "text": "Exibição de conteúdos publicitários no telão externo durante os 12 meses do plano anual."
+        },
+        {
+          "icon": "ponto",
+          "text": "Oportunidade de exposição diferenciada de produtos em períodos sazonais, conforme planejamento e disponibilidade dos espaços.",
+          "title": "Ponto extra sazonal"
+        },
+        {
+          "text": "Exposição promocional de produtos em períodos estratégicos, conforme disponibilidade.",
+          "icon": "correlato",
+          "title": "Correlato sazonal"
+        },
+        {
+          "title": "Foto no feed",
+          "icon": "foto",
+          "text": "1 produção fotográfica para publicação no Instagram do Supermercado Manaíra."
+        }
+      ],
+      "badge": "Planos 2027",
+      "monthly": "R$ 6.000,00",
+      "title": "Premium",
+      "video": "",
+      "annual": "R$ 72.000,00"
+    },
+    {
+      "items": [
+        {
+          "title": "Encarte digital",
+          "icon": "encarte",
+          "text": "Inclusão de produtos em encarte digital durante 8 dias por mês."
+        },
+        {
+          "title": "Ações internas e externas",
+          "icon": "acoes",
+          "text": "Possibilidade de participação em ativações, degustações e outras ações promocionais realizadas pelo supermercado, mediante planejamento e alinhamento prévio."
+        },
+        {
+          "icon": "radio",
+          "text": "Divulgação de marcas, produtos, slogans e mensagens promocionais na programação interna do supermercado.",
+          "title": "Rádio interna"
+        },
+        {
+          "title": "Banner no site",
+          "icon": "site",
+          "text": "Exposição publicitária no site do Supermercado Manaíra durante os 12 meses do plano anual."
+        },
+        {
+          "text": "Divulgação publicitária nas TVs internas do supermercado durante os 12 meses do plano anual.",
+          "icon": "tv",
+          "title": "TV interna"
+        },
+        {
+          "text": "Exibição de conteúdos publicitários no telão externo durante os 12 meses do plano anual.",
+          "icon": "telao",
+          "title": "Telão externo"
+        },
+        {
+          "icon": "correlato",
+          "text": "Exposição promocional de produtos em períodos estratégicos, conforme disponibilidade e planejamento.",
+          "title": "Correlato sazonal"
+        },
+        {
+          "icon": "ponto",
+          "text": "Oportunidade de exposição diferenciada de produtos em espaços estratégicos da loja, conforme disponibilidade.",
+          "title": "Ponto extra sazonal"
+        },
+        {
+          "title": "Adesivo de piso sazonal",
+          "icon": "piso",
+          "text": "Aplicação de comunicação visual da marca em espaços promocionais, conforme planejamento e disponibilidade."
+        },
+        {
+          "title": "Display sazonal",
+          "text": "Exposição de produtos por meio de displays promocionais, de acordo com os espaços disponíveis e o calendário comercial.",
+          "icon": "display"
+        },
+        {
+          "title": "Vitrine de produtos no site",
+          "text": "Destaque de produtos da marca em vitrine personalizada no site do supermercado durante 6 meses.",
+          "icon": "vitrine"
+        },
+        {
+          "text": "1 produção audiovisual para publicação no Instagram do Supermercado Manaíra.",
+          "icon": "video",
+          "title": "Vídeo no feed"
+        },
+        {
+          "text": "1 produção fotográfica para publicação no Instagram do Supermercado Manaíra.",
+          "icon": "foto",
+          "title": "Foto no feed"
+        }
+      ],
+      "stars": 3,
+      "badge": "Planos 2027",
+      "tier": "navy",
+      "annual": "R$ 240.000,00",
+      "id": "plano-master",
+      "kind": "plan",
+      "title": "Master",
+      "monthly": "R$ 20.000,00",
+      "video": "",
+      "visible": true
+    },
+    {
+      "image": "",
+      "format": "Stories 1080 × 1920 (9:16)",
+      "title": "Encarte digital",
+      "kind": "benefit",
+      "visible": true,
+      "badge": "Portfólio de benefícios",
+      "icon": "encarte",
+      "plans": {
+        "essencial": "4 dias/mês",
+        "master": "8 dias/mês",
+        "premium": "6 dias/mês"
+      },
+      "text": "Seus produtos e preços em destaque nos encartes promocionais do Manaíra, divulgados nas campanhas digitais e compartilhados com nossos clientes.",
+      "subtitle": "Ofertas em campanhas digitais",
+      "number": "Benefício 01",
+      "video": "",
+      "id": "encarte-digital"
+    },
+    {
+      "icon": "foto",
+      "visible": true,
+      "plans": {
+        "essencial": "",
+        "master": "1 foto",
+        "premium": "1 foto"
+      },
+      "text": "Fotografias comerciais produzidas para divulgar seus produtos no Instagram do Supermercado Manaíra, valorizando produto, composição e a identidade da sua marca.",
+      "id": "foto-no-feed",
+      "video": "",
+      "number": "Benefício 02",
+      "subtitle": "Foto no feed do Instagram",
+      "image": "",
+      "title": "Produção fotográfica",
+      "format": "Feed 1080 × 1350 (4:5)",
+      "kind": "benefit",
+      "badge": "Portfólio de benefícios"
+    },
+    {
+      "badge": "Portfólio de benefícios",
+      "kind": "benefit",
+      "title": "Produção audiovisual",
+      "format": "Reels 1080 × 1920 (9:16)",
+      "image": "",
+      "id": "video-no-feed",
+      "subtitle": "Vídeo no feed do Instagram (Reels)",
+      "video": "",
+      "number": "Benefício 03",
+      "visible": true,
+      "icon": "video",
+      "plans": {
+        "premium": "",
+        "master": "1 vídeo",
+        "essencial": ""
+      },
+      "text": "Vídeos comerciais que apresentam produtos e marcas nas redes sociais do Manaíra, com linguagem próxima do nosso público."
+    },
+    {
+      "kind": "benefit",
+      "visible": true,
+      "plans": {
+        "essencial": "Incluso",
+        "master": "Incluso",
+        "premium": "Incluso"
+      },
+      "subtitle": "Ações internas e externas",
+      "video": "",
+      "format": "Foto 3:2",
+      "id": "acoes",
+      "image": "",
+      "text": "Degustações, cafés da manhã, ativações promocionais e ações dentro e fora da loja, que aproximam sua marca dos consumidores no momento da compra.",
+      "badge": "Portfólio de benefícios",
+      "number": "Benefício 04",
+      "icon": "acoes",
+      "title": "Ações promocionais e experiências"
+    },
+    {
+      "video": "",
+      "format": "Foto 16:9",
+      "visible": true,
+      "plans": {
+        "essencial": "Incluso",
+        "premium": "Incluso",
+        "master": "Incluso"
+      },
+      "kind": "benefit",
+      "id": "radio-interna",
+      "number": "Benefício 05",
+      "subtitle": "Na programação da loja",
+      "title": "Comunicação em rádio interna",
+      "text": "Sua marca na programação interna do supermercado: slogans, características dos produtos, ofertas e ações promocionais ao longo do dia.",
+      "badge": "Portfólio de benefícios",
+      "icon": "radio",
+      "image": ""
+    },
+    {
+      "number": "Benefício 06",
+      "image": "",
+      "id": "telao",
+      "icon": "telao",
+      "badge": "Portfólio de benefícios",
+      "title": "Publicidade no telão",
+      "text": "Sua campanha exibida no telão externo do Supermercado Manaíra, com grande visibilidade para quem passa pela loja.",
+      "subtitle": "Telão externo",
+      "format": "Arte 1920 × 1080 (Full HD)",
+      "kind": "benefit",
+      "visible": true,
+      "plans": {
+        "essencial": "",
+        "master": "12 meses",
+        "premium": "12 meses"
+      },
+      "video": ""
+    },
+    {
+      "id": "tv-interna",
+      "plans": {
+        "essencial": "",
+        "master": "12 meses",
+        "premium": "12 meses"
+      },
+      "icon": "tv",
+      "number": "Benefício 07",
+      "text": "Campanhas exibidas nas TVs instaladas no supermercado, falando com o cliente durante a jornada de compra.",
+      "video": "",
+      "image": "",
+      "format": "Arte 1920 × 1080 (Full HD)",
+      "visible": true,
+      "title": "Publicidade em TV interna",
+      "subtitle": "TVs dentro da loja",
+      "kind": "benefit",
+      "badge": "Portfólio de benefícios"
+    },
+    {
+      "video": "",
+      "text": "Exposição publicitária da sua marca no site do Supermercado Manaíra, em posição de destaque para quem navega e compra online.",
+      "icon": "site",
+      "visible": true,
+      "plans": {
+        "master": "12 meses",
+        "essencial": "6 meses",
+        "premium": "6 meses"
+      },
+      "number": "Benefício 08",
+      "id": "banner-site",
+      "title": "Banner digital",
+      "badge": "Portfólio de benefícios",
+      "subtitle": "Banner no site e no app",
+      "kind": "benefit",
+      "format": "Site/App 2300 × 450 · Celular 720 × 525",
+      "image": ""
+    },
+    {
+      "plans": {
+        "premium": "",
+        "master": "6 meses",
+        "essencial": ""
+      },
+      "icon": "vitrine",
+      "format": "Captura de tela 16:9",
+      "subtitle": "Vitrine no site",
+      "text": "Uma vitrine personalizada que agrupa os produtos da sua marca no site do supermercado, facilitando a descoberta e a compra.",
+      "video": "",
+      "visible": true,
+      "image": "",
+      "id": "vitrine",
+      "number": "Benefício 09",
+      "title": "Vitrine de produtos",
+      "kind": "benefit",
+      "badge": "Portfólio de benefícios"
+    },
+    {
+      "text": "Seus produtos expostos em locais estratégicos da loja, além das posições habituais, nos períodos sazonais de maior movimento.",
+      "title": "Exposição em ponto extra",
+      "badge": "Portfólio de benefícios",
+      "icon": "ponto",
+      "subtitle": "Ponto extra sazonal",
+      "image": "",
+      "format": "Foto 3:4",
+      "visible": true,
+      "video": "",
+      "id": "ponto-extra",
+      "plans": {
+        "essencial": "",
+        "master": "Incluso",
+        "premium": "Incluso"
+      },
+      "kind": "benefit",
+      "number": "Benefício 10"
+    },
+    {
+      "badge": "Portfólio de benefícios",
+      "kind": "benefit",
+      "id": "correlatos",
+      "subtitle": "Correlato sazonal",
+      "title": "Exposição de produtos correlatos",
+      "number": "Benefício 11",
+      "image": "",
+      "video": "",
+      "visible": true,
+      "format": "Foto 3:4",
+      "text": "Produtos complementares expostos juntos, em espaços que favorecem a compra associada e aumentam a visibilidade da sua marca.",
+      "plans": {
+        "premium": "Incluso",
+        "master": "Incluso",
+        "essencial": "Incluso"
+      },
+      "icon": "correlato"
+    },
+    {
+      "plans": {
+        "premium": "",
+        "master": "Incluso",
+        "essencial": ""
+      },
+      "format": "Foto 3:4",
+      "video": "",
+      "kind": "benefit",
+      "visible": true,
+      "image": "",
+      "icon": "display",
+      "text": "Displays promocionais e adesivos de piso que levam a identidade da sua marca para o ambiente de compra.",
+      "subtitle": "Displays e adesivos de piso",
+      "number": "Benefício 12",
+      "id": "displays-adesivos",
+      "title": "Comunicação visual no ponto de venda",
+      "badge": "Portfólio de benefícios"
+    },
+    {
+      "kind": "story",
+      "imageCaption": "",
+      "visible": true,
+      "eyebrow": "Condições gerais",
+      "image": "",
+      "id": "condicoes",
+      "badge": "Condições gerais",
+      "items": [
+        {
+          "icon": "calendar",
+          "text": "As ações e divulgações previstas nos planos serão organizadas por meio de planejamento prévio entre o Supermercado Manaíra e os fornecedores participantes.",
+          "title": "Planejamento prévio"
+        },
+        {
+          "text": "As ativações presenciais e os formatos de exposição física estarão sujeitos à disponibilidade de espaço, adequação dos produtos e alinhamento do calendário comercial.",
+          "icon": "store",
+          "title": "Disponibilidade"
+        },
+        {
+          "title": "Especificações técnicas",
+          "icon": "doc",
+          "text": "Os materiais publicitários deverão atender às especificações técnicas e aos prazos estabelecidos pelo setor de Marketing."
+        },
+        {
+          "icon": "pen",
+          "text": "As condições comerciais e a distribuição das entregas serão formalizadas nos respectivos instrumentos contratuais.",
+          "title": "Formalização"
+        }
+      ],
+      "text": "",
+      "quote": "",
+      "video": "",
+      "title": "Planejamento *e execução.*"
+    },
+    {
+      "visible": true,
+      "title": "Vamos construir um novo ano de *oportunidades.*",
+      "photo": "",
+      "video": "",
+      "text": "Fale com o nosso time de Marketing para escolher o plano ideal para a sua marca em 2027.",
+      "badge": "Contato",
+      "id": "contato",
+      "role": "Gerência de Marketing",
+      "phone": "(83) 99134-9268",
+      "name": "Anny Beatriz",
+      "email": "supermercadomanairamkt@gmail.com",
+      "kind": "contact"
+    },
+    {
+      "id": "encerramento",
+      "title": "57 anos de história.",
+      "text": "Obrigado por fazer parte da nossa história.",
+      "visible": true,
+      "video": "",
+      "subtitle": "Um futuro de *novas parcerias.*",
+      "kind": "closing"
+    }
+  ]
+}
