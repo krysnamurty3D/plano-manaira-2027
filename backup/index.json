@@ -1,7 +1,26 @@
 [
-  { "pasta": "2026-11-27_1445", "nome": "4º backup — conteúdo salvo em 27/11 às 14:45 (o mais recente)" },
-  { "pasta": "2026-11-25_1144", "nome": "3º backup — conteúdo salvo em 25/11 às 11:44" },
-  { "pasta": "2026-11-25_1120", "nome": "2º backup — conteúdo salvo em 25/11 às 11:20" },
-  { "pasta": "2026-11-25", "nome": "1º backup — conteúdo salvo em 25/11 às 10:01" },
-  { "pasta": "2026-12-09_1416", "nome": "Versão antiga salva por engano em 09/12 às 14:16" }
+  {
+    "pasta": "2026-11-30_1437",
+    "nome": "Última versão boa — conteúdo salvo em 30/11 às 14:37 (recuperada; use esta)"
+  },
+  {
+    "pasta": "2026-11-27_1445",
+    "nome": "4º backup — conteúdo salvo em 27/11 às 14:45"
+  },
+  {
+    "pasta": "2026-11-25_1144",
+    "nome": "3º backup — conteúdo salvo em 25/11 às 11:44"
+  },
+  {
+    "pasta": "2026-11-25_1120",
+    "nome": "2º backup — conteúdo salvo em 25/11 às 11:20"
+  },
+  {
+    "pasta": "2026-11-25",
+    "nome": "1º backup — conteúdo salvo em 25/11 às 10:01"
+  },
+  {
+    "pasta": "2026-12-09_1416",
+    "nome": "Versão antiga salva por engano em 09/12 às 14:16"
+  }
 ]
