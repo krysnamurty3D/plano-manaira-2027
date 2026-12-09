@@ -1,0 +1,13 @@
+BACKUP DO PLANO ANUAL 2027 — 09/12/2026 (5º backup)
+(conteúdo salvo no editor em 09/12/2026 às 14:55, horário de Brasília)
+
+Versão atual, depois de restaurar a versão de 30/11 e ajustar 3 números da
+página "Números que representam nossa presença" (+220 mil, +10%, +10%).
+
+O QUE TEM AQUI
+- plano.json ......... textos, valores, cores e ordem das 22 páginas
+- midias/ ............ cópia de todas as fotos e vídeos que o site usa (25 arquivos)
+- mapa-links.json .... qual link do Firebase corresponde a qual arquivo da pasta midias/
+
+COMO RESTAURAR, SE PRECISAR
+No editor: "Backups e versões anteriores" > "Carregar" neste backup > "Salvar alterações".
