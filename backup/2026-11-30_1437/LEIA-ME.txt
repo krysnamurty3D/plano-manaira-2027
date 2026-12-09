@@ -1,0 +1,11 @@
+BACKUP RECUPERADO — conteúdo salvo no editor em 30/11/2026 às 14:37 (horário de Brasília)
+
+Esta é a última versão boa do plano, antes de ser substituída por engano em
+09/12/2026 às 14:16 pelo conteúdo de exemplo. Foi recuperada do próprio Firebase,
+que guarda por 1 hora como o conteúdo estava antes de cada mudança.
+
+- plano.json ......... textos, valores, cores e ordem das 22 páginas
+- midias/ ............ as 25 fotos e vídeos usados
+- mapa-links.json .... qual link do Firebase corresponde a qual arquivo
+
+Para restaurar: no editor, "Backups e versões anteriores" > "Carregar" neste backup > "Salvar alterações".
