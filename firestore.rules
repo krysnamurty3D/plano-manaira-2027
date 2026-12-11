@@ -2,8 +2,10 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /planos/{id} {
-      allow read: if true;
-      allow write: if request.auth != null;
+      // qualquer pessoa abre um plano sabendo o código exato (link)
+      allow get: if true;
+      // só quem está logado no editor pode listar os planos e salvar
+      allow list, write: if request.auth != null;
     }
   }
 }

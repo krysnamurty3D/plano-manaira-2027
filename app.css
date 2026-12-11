@@ -217,3 +217,5 @@ blockquote em{color:var(--yellow)}
 .wa-float:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .wa-float:active{transform:scale(.94)}
 @media(min-width:700px){.wa-float{right:calc(50% - 300px)}}
+
+.notfound{padding:80px 24px;text-align:center}.notfound p{color:var(--ink2);margin-top:12px}

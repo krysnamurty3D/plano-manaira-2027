@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="app.css?v=7">
+<link rel="stylesheet" href="app.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -43,17 +43,22 @@ import { firebaseConfig, PLAN_DOC, SDK } from './config.js?v=2';
 {
   const root = document.getElementById('plan');
   const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn');
+  // ?p=<código> abre o plano exclusivo de um fornecedor; sem código, o plano Geral
+  const pq = new URLSearchParams(location.search).get('p') || '';
+  const planId = /^[a-z0-9]{6,40}$/.test(pq) ? pq : PLAN_DOC[1];
   async function load() {
     try {
       const { initializeApp } = await import(SDK + 'firebase-app.js');
       const { getFirestore, doc, getDoc } = await import(SDK + 'firebase-firestore-lite.js');
       const db = getFirestore(initializeApp(firebaseConfig));
-      const snap = await Promise.race([getDoc(doc(db, ...PLAN_DOC)), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 8000))]);
+      const snap = await Promise.race([getDoc(doc(db, PLAN_DOC[0], planId)), new Promise((_, r) => setTimeout(() => r(new Error('timeout')), 8000))]);
       if (snap.exists() && Array.isArray(snap.data().pages)) return snap.data();
-    } catch (e) { console.warn('Usando conteúdo padrão:', e && e.message); }
+      if (planId !== PLAN_DOC[1]) return null;
+    } catch (e) { console.warn('Usando conteúdo padrão:', e && e.message); if (planId !== PLAN_DOC[1]) return null; }
     return DEFAULT_PLAN;
   }
   const plan = await load();
+  if (!plan) { root.innerHTML = '<div class="notfound"><h2>Plano não encontrado</h2><p>Confira se o link está completo ou peça um novo link ao Supermercado Manaíra.</p></div>'; menuBtn.hidden = true; throw new Error('plano não encontrado'); }
   applyTheme(plan.theme);
   const pages = renderPlan(plan, root);
   const names = pages.map(p => p.kind === 'cover' ? 'Capa' : (p.kind === 'plan' ? 'Plano ' : '') + String(p.title || p.badge || '').replace(/\*/g, ''));
