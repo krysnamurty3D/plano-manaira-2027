@@ -72,6 +72,15 @@ const NEW = {
 let plan = null, sel = 0, dirty = false, fromDefault = false, user = null, askDel = -1;
 // versão que estava no servidor quando o editor abriu (para não salvar por cima de algo mais novo)
 let loadedStamp = null, restoredFrom = '', conflict = null, versions = null, backups = null;
+// vários planos: cada um é um documento em "planos/<id>"; "principal" é o plano Geral (endereço sem código)
+const COL = PLAN_DOC[0], MAIN = PLAN_DOC[1];
+let curId = MAIN, plansList = null, dupOpen = false;
+try { const s = localStorage.getItem('planoAtual'); if (s && /^[a-z0-9]{6,40}$/.test(s)) curId = s; } catch (e) {}
+const pref = id => F.doc(db, COL, id);
+const planName = (id, d) => (d && d.nome) || (id === MAIN ? 'Geral' : 'Sem nome');
+const siteBase = () => location.href.replace(/[?#].*$/, '').replace(/editor\.html$/, '');
+const planLink = id => siteBase() + (id === MAIN ? '' : '?p=' + id);
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(10)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
 const setDirty = v => { dirty = v; document.querySelector('.ed-top')?.classList.toggle('dirty', v); const b = document.getElementById('save'); if (b) b.textContent = v ? 'Salvar alterações' : 'Salvo'; };
 addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 const pageName = p => (p.kind === 'cover' ? 'Capa' : (p.kind === 'plan' ? 'Plano ' : '') + String(p.title || p.badge || 'Sem título').replace(/\*/g, ''));
@@ -92,8 +101,9 @@ function loginView(msg = '') {
 
 async function loadPlan() {
   try {
-    const snap = await F.getDoc(F.doc(db, ...PLAN_DOC));
+    const snap = await F.getDoc(pref(curId));
     if (snap.exists() && Array.isArray(snap.data().pages)) { fromDefault = false; loadedStamp = snap.data().updatedAt || null; return snap.data(); }
+    if (curId !== MAIN) { toast('Esse plano não foi encontrado. Abrindo o plano Geral.', 6000); curId = MAIN; try { localStorage.setItem('planoAtual', MAIN); } catch (e) {} return loadPlan(); }
   } catch (e) { toast('Não consegui ler o banco de dados. Confira as regras do Firestore.', 6000); }
   fromDefault = true; return clone(DEFAULT_PLAN);
 }
@@ -101,8 +111,8 @@ async function loadPlan() {
 // ---------- interface principal
 function shell() {
   app.innerHTML =
-    '<header class="ed-top"><span class="t"><b>Editor</b> · Plano Anual 2027</span><span class="dot" title="Alterações não salvas"></span>' +
-    '<button class="b y" id="save">Salvo</button><a class="b g" href="./" target="_blank" rel="noopener">Ver site</a><button class="b g" id="out">Sair</button></header>' +
+    '<header class="ed-top"><span class="t"><b>Editor</b> · Plano Anual 2027 <span class="pn" id="pn"></span></span><span class="dot" title="Alterações não salvas"></span>' +
+    '<button class="b y" id="save">Salvo</button><a class="b g" id="ver" href="./" target="_blank" rel="noopener">Ver site</a><button class="b g" id="out">Sair</button></header>' +
     '<div class="layout"><div id="left"></div><aside class="pv"><h3>Pré-visualização no celular</h3><div class="phone"><div class="screen"><main id="pv"></main></div></div></aside></div>';
   document.getElementById('save').addEventListener('click', () => save(false));
   document.getElementById('out').addEventListener('click', async () => { if (dirty && !confirm('Sair sem salvar as alterações?')) return; dirty = false; await A.signOut(auth); });
@@ -111,11 +121,56 @@ function shell() {
 
 function drawLeft() {
   drawLeftInner(); markPasteTarget();
+  const pn = document.getElementById('pn'); if (pn) pn.textContent = '— ' + planName(curId, plan);
+  const ver = document.getElementById('ver'); if (ver) ver.href = planLink(curId);
+}
+function plansBox() {
+  const list = plansList || [{ id: curId, nome: planName(curId, plan) }];
+  return '<section class="box plans"><h2>Plano que estou editando</h2>' +
+    '<div class="row"><select id="planSel" aria-label="Plano que estou editando">' + list.map(x => '<option value="' + esc(x.id) + '"' + (x.id === curId ? ' selected' : '') + '>' + esc(x.nome) + '</option>').join('') + '</select>' +
+    '<button class="b s" data-a="dupOpen">Duplicar este plano</button></div>' +
+    (dupOpen ? '<div class="dup"><label for="dupName">Nome da cópia (só aparece aqui no editor)</label><div class="row"><input type="text" id="dupName" placeholder="Ex.: Santa Clara"><button class="b s y" data-a="dupGo">Criar cópia</button><button class="b s" data-a="dupNo">Cancelar</button></div>' +
+      '<small>A cópia leva tudo deste plano (textos, valores, fotos e vídeos). Depois é só trocar as fotos e vídeos nela; este plano não muda.</small></div>' : '') +
+    '<div class="f" style="margin:14px 0 0"><span class="lab">Link deste plano</span><div class="row"><input type="text" readonly value="' + esc(planLink(curId)) + '" aria-label="Link deste plano"><button class="b s" data-a="copyLink">Copiar link</button></div>' +
+    (curId === MAIN ? '<small>Este é o endereço principal do site.</small>' : '<small>Link exclusivo: só quem tiver este link vê este plano. Não envie para outro fornecedor.</small>') + '</div>' +
+    '<div data-root="plan">' + field(T('nome', 'Nome do plano (só aparece aqui no editor)'), plan, '') + '</div></section>';
+}
+async function loadPlansList() {
+  try {
+    const q = F.query(F.collection(db, COL), F.where('tipo', '==', 'plano'));
+    const found = (await F.getDocs(q)).docs.map(d => ({ id: d.id, nome: planName(d.id, d.data()) }));
+    if (!found.some(x => x.id === MAIN)) found.unshift({ id: MAIN, nome: 'Geral' });
+    if (!found.some(x => x.id === curId)) found.push({ id: curId, nome: planName(curId, plan) });
+    plansList = found.sort((a, b) => a.id === MAIN ? -1 : b.id === MAIN ? 1 : a.nome.localeCompare(b.nome));
+  } catch (e) { plansList = [{ id: MAIN, nome: 'Geral' }].concat(curId === MAIN ? [] : [{ id: curId, nome: planName(curId, plan) }]); }
+  const y = scrollY; drawLeft(); scrollTo(0, y);
+}
+async function switchPlan(id) {
+  if (id === curId) return;
+  if (dirty) { toast('Você tem alterações não salvas. Salve (ou saia sem salvar) antes de trocar de plano.', 7000); const s = document.getElementById('planSel'); if (s) s.value = curId; return; }
+  curId = id; try { localStorage.setItem('planoAtual', id); } catch (e) {}
+  loadedStamp = null; restoredFrom = ''; conflict = null; dupOpen = false; versions = null; backups = null;
+  plan = await loadPlan(); sel = 0; setDirty(false); applyTheme(plan.theme); drawLeft(); drawPreview(); scrollTo(0, 0); loadLists();
+  toast('Editando o plano "' + planName(curId, plan) + '".');
+}
+async function duplicatePlan(nome) {
+  nome = String(nome || '').trim();
+  if (!nome) { toast('Escreva um nome para a cópia.'); return; }
+  if (dirty) { toast('Salve as alterações deste plano antes de duplicar.', 6000); return; }
+  const id = newId(), copy = clone(plan);
+  delete copy.savedAt; delete copy.historyOf;
+  copy.nome = nome; copy.tipo = 'plano'; copy.copiedFrom = curId; copy.updatedAt = new Date().toISOString();
+  try { await F.setDoc(pref(id), copy); }
+  catch (e) { toast('Não consegui criar a cópia: ' + (e.code === 'permission-denied' ? 'sem permissão.' : 'tente de novo.'), 7000); return; }
+  dupOpen = false; plansList = null;
+  await switchPlan(id); loadPlansList();
+  toast('Cópia "' + nome + '" criada. Agora troque as fotos e vídeos e salve.', 7000);
 }
 function drawLeftInner() {
   const L = document.getElementById('left');
   const p = plan.pages[sel];
   L.innerHTML =
+    plansBox() +
     (conflict ? '<div class="warn bad" role="alert"><b>Atenção:</b> uma versão mais nova foi salva em ' + esc(fmtStamp(conflict)) + ', depois que você abriu o editor. Se salvar agora, ela será substituída pelo que está aqui.' +
       '<div class="row" style="margin-top:10px"><button class="b s" data-a="reloadNew">Abrir a versão mais nova</button><button class="b s r" data-a="forceSave">Salvar mesmo assim</button></div></div>' : '') +
     (restoredFrom ? '<div class="warn ok" role="status">Você carregou: <b>' + esc(restoredFrom) + '</b>. Confira na pré-visualização e clique em <b>Salvar alterações</b> para publicar. Para desistir, clique em Sair sem salvar.</div>' : '') +
@@ -199,9 +254,10 @@ app.addEventListener('input', e => {
 });
 app.addEventListener('change', e => {
   const t = e.target;
+  if (t.id === 'planSel') { switchPlan(t.value); return; }
   if (t.dataset.many && t.files && t.files.length) uploadMany(Array.from(t.files), t.dataset.many, t.closest('.gal'));
   else if (t.dataset.up && t.files && t.files[0]) upload(t.files[0], t.dataset.up, t.closest('.mf'), !!t.closest('[data-root]'));
-  else if (t.dataset.p && (/(^|\.)(title|label)$/.test(t.dataset.p) || t.type === 'color')) { const y = scrollY; drawLeft(); scrollTo(0, y); }
+  else if (t.dataset.p && (/(^|\.)(title|label|nome)$/.test(t.dataset.p) || t.type === 'color')) { const y = scrollY; drawLeft(); scrollTo(0, y); }
 });
 app.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
@@ -227,6 +283,10 @@ app.addEventListener('click', e => {
   }
   else if (a === 'vis') { P[sel].visible = P[sel].visible === false; setDirty(true); }
   else if (a === 'clearMedia') { setAt(b.closest('[data-root]') ? plan : P[sel], b.dataset.p, ''); setDirty(true); }
+  else if (a === 'dupOpen') { dupOpen = true; drawLeft(); scrollTo(0, y); document.getElementById('dupName')?.focus(); return; }
+  else if (a === 'dupNo') { dupOpen = false; }
+  else if (a === 'dupGo') { duplicatePlan(document.getElementById('dupName').value); return; }
+  else if (a === 'copyLink') { const l = planLink(curId); (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast('Link copiado: ' + l, 6000), () => toast('Copie o link: ' + l, 9000)); return; }
   else if (a === 'loadBk') { if (dirty && !restoredFrom && !fromDefault) toast('Atenção: as alterações não salvas foram trocadas pelo backup.', 6000); loadBackup(b.dataset.k); return; }
   else if (a === 'loadVer') { loadVersion(b.dataset.k); return; }
   else if (a === 'forceSave') { save(true); return; }
@@ -359,7 +419,7 @@ function versionsBox() {
   const row = (label, a, key) => '<li><span>' + esc(label) + '</span><button class="b s" data-a="' + a + '" data-k="' + esc(key) + '">Carregar</button></li>';
   const vs = versions === null ? '<p class="hint">Carregando…</p>' : !versions.length ? '<p class="hint">Ainda não há versões guardadas. A partir de agora, cada vez que você salvar, a versão anterior fica guardada aqui.</p>'
     : '<ul class="vers">' + versions.map(v => row('Salva em ' + fmtStamp(v.savedAt), 'loadVer', v.id)).join('') + '</ul>';
-  const bs = backups === null ? '<p class="hint">Carregando…</p>' : !backups.length ? '<p class="hint">Nenhum backup encontrado.</p>'
+  const bs = backups === null ? '<p class="hint">Carregando…</p>' : curId !== MAIN ? '<p class="hint">Os backups em arquivo são do plano Geral. Para este plano, use as versões salvas acima.</p>' : !backups.length ? '<p class="hint">Nenhum backup encontrado.</p>'
     : '<ul class="vers">' + backups.map(b => row(b.nome, 'loadBk', b.pasta)).join('') + '</ul>';
   return '<section class="box" id="versoes"><h2>Backups e versões anteriores</h2>' +
     '<p class="hint">Carregar não muda o site: o conteúdo abre aqui no editor para você conferir. Só vale depois de clicar em <b>Salvar alterações</b>.</p>' +
@@ -368,21 +428,26 @@ function versionsBox() {
 }
 async function loadLists() {
   try {
-    const q = F.query(F.collection(db, PLAN_DOC[0]), F.orderBy('savedAt', 'desc'), F.limit(20));
-    versions = (await F.getDocs(q)).docs.map(d => ({ id: d.id, savedAt: d.data().savedAt }));
+    // histórico de cada plano: documentos "v-<id do plano>-<data>" (os antigos do Geral são "v-<data>")
+    const range = async (from, to) => (await F.getDocs(F.query(F.collection(db, COL), F.where(F.documentId(), '>=', from), F.where(F.documentId(), '<', to), F.orderBy(F.documentId(), 'desc'), F.limit(20)))).docs;
+    let docs = await range('v-' + curId + '-', 'v-' + curId + '-~');
+    if (curId === MAIN) docs = docs.concat(await range('v-0', 'v-:'));
+    versions = docs.map(d => ({ id: d.id, savedAt: d.data().savedAt })).filter(v => v.savedAt).sort((a, b) => a.savedAt < b.savedAt ? 1 : -1).slice(0, 20);
   } catch (e) { versions = []; }
-  try { const r = await fetch('backup/index.json', { cache: 'no-store' }); backups = r.ok ? await r.json() : []; } catch (e) { backups = []; }
+  if (curId !== MAIN) backups = [];
+  else try { const r = await fetch('backup/index.json', { cache: 'no-store' }); backups = r.ok ? await r.json() : []; } catch (e) { backups = []; }
   const box = document.getElementById('versoes'); if (box) box.outerHTML = versionsBox();
 }
 function useLoaded(data, label) {
   if (!data || !Array.isArray(data.pages)) { toast('Não consegui abrir esse conteúdo.', 6000); return; }
-  plan = clone(data); delete plan.savedAt; delete plan.historyOf;
+  const keepName = plan && plan.nome;
+  plan = clone(data); delete plan.savedAt; delete plan.historyOf; if (keepName) plan.nome = keepName;
   sel = 0; askDel = -1; restoredFrom = label; fromDefault = false; setDirty(true);
   applyTheme(plan.theme); drawLeft(); drawPreview(); scrollTo(0, 0);
   toast('Conteúdo carregado. Confira e clique em "Salvar alterações" para publicar.', 6000);
 }
 async function loadVersion(id) {
-  try { const s = await F.getDoc(F.doc(db, PLAN_DOC[0], id)); useLoaded(s.data(), 'versão salva em ' + fmtStamp(s.data().savedAt)); }
+  try { const s = await F.getDoc(pref(id)); useLoaded(s.data(), 'versão salva em ' + fmtStamp(s.data().savedAt)); }
   catch (e) { toast('Não consegui abrir essa versão.', 6000); }
 }
 async function loadBackup(pasta) {
@@ -400,7 +465,7 @@ async function reloadNewest() {
 async function save(force = false) {
   const b = document.getElementById('save'); b.disabled = true; b.textContent = 'Salvando…';
   try {
-    const ref = F.doc(db, ...PLAN_DOC);
+    const ref = pref(curId);
     const cur = await F.getDoc(ref);
     const curData = cur.exists() ? cur.data() : null, curStamp = curData && curData.updatedAt || null;
     // alguém salvou depois que este editor abriu? então pergunta antes de substituir
@@ -410,14 +475,15 @@ async function save(force = false) {
     // guarda a versão que está no site antes de substituir
     if (curData && Array.isArray(curData.pages)) {
       const st = curStamp || new Date().toISOString();
-      await F.setDoc(F.doc(db, PLAN_DOC[0], 'v-' + st.replace(/[^0-9]/g, '')), { ...curData, savedAt: st, historyOf: PLAN_DOC[1] });
+      const { tipo, ...rest } = curData;
+      await F.setDoc(F.doc(db, COL, 'v-' + curId + '-' + st.replace(/[^0-9]/g, '')), { ...rest, savedAt: st, historyOf: curId });
     }
-    plan.updatedAt = new Date().toISOString();
+    plan.updatedAt = new Date().toISOString(); plan.tipo = 'plano'; plan.nome = planName(curId, plan);
     await F.setDoc(ref, plan);
     loadedStamp = plan.updatedAt; conflict = null; restoredFrom = '';
     fromDefault = false; setDirty(false); const y = scrollY; drawLeft(); scrollTo(0, y);
     toast('Salvo! O site público já mostra a nova versão.');
-    versions = null; loadLists();
+    versions = null; loadLists(); loadPlansList();
   } catch (e) { toast('Não foi possível salvar: ' + (e.code === 'permission-denied' ? 'sem permissão (confira as regras do Firestore).' : 'tente de novo.'), 7000); setDirty(true); }
   b.disabled = false;
 }
@@ -426,5 +492,5 @@ A.onAuthStateChanged(auth, async u => {
   user = u;
   if (!u) { loginView(); return; }
   app.innerHTML = '<p class="loading">Carregando plano…</p>';
-  plan = await loadPlan(); sel = 0; shell(); loadLists();
+  plan = await loadPlan(); sel = 0; shell(); loadLists(); loadPlansList();
 });
